@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farah's Arabic Challenge</title>
+<meta name="claude:search" content="A comic-book styled Arabic practice game for a 12-year-old learner. Three modes: describe a word without saying the forbidden words (vocabulary), pick the right grammar tool to finish a sentence (grammar), and tap the words in order to build a sentence (sentences). Has points, a timer, an English hint toggle and shuffle. Similar to Taboo mixed with a quiz.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=IBM+Plex+Sans+Arabic:wght@500;700&family=Inter:wght@500;600&display=swap">
+<style>
+:root{--bg:#FFEFE0;--panel:#fff;--ink:#241335;--muted:#6B5A7E;--dots:#FFD9B8;--target:#FFD23F;--ban:#E5254F;--ban-bg:#FFE3EA;--ok:#11926B;--ok-bg:#CFF5E6;--cta:#FF5FA2;--cta-ink:#fff;--blue:#1FA2E8;
+--ar:'IBM Plex Sans Arabic','Noto Naskh Arabic',Tahoma,sans-serif;--comic:'Bangers',Impact,system-ui,sans-serif;--body:'Inter',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#1B1030;--panel:#2A1B4A;--ink:#FFF3E8;--muted:#C9B8E6;--dots:#2F2057;--ban:#FF6B8B;--ban-bg:#3B1A3F;--ok:#4BE0B0;--ok-bg:#12403A;--cta:#FF7DB8;--cta-ink:#2A0F20;color-scheme:dark}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);background-image:radial-gradient(var(--dots) 1.6px,transparent 1.8px);background-size:18px 18px;color:var(--ink);font-family:var(--body);padding:18px 16px 40px}
+main{max-width:600px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+h1{font-family:var(--comic);font-weight:400;font-size:2.2rem;margin:0;letter-spacing:.03em;line-height:1}
+.sub{color:var(--muted);font-size:.9rem;margin:3px 0 0}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:var(--panel);border:2.5px solid var(--ink);border-radius:999px;padding:4px 12px;font-weight:600;box-shadow:3px 3px 0 var(--ink);font-variant-numeric:tabular-nums}
+.pill b{font-family:var(--comic);font-weight:400;font-size:1.15rem}
+.pill.low{background:var(--ban);color:#fff}
+.modes{display:flex;gap:8px}
+.modes button{flex:1;min-height:46px}
+button{font:inherit;cursor:pointer;border-radius:12px;border:3px solid var(--ink);background:var(--panel);color:var(--ink);padding:10px;font-weight:600;min-height:50px;box-shadow:4px 4px 0 var(--ink)}
+button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button[aria-pressed="true"]{background:var(--cta);color:var(--cta-ink)}
+.panel{background:var(--panel);border:4px solid var(--ink);border-radius:10px;box-shadow:6px 6px 0 var(--ink);overflow:hidden}
+.label{font-family:var(--comic);font-size:1.05rem;letter-spacing:.08em;display:block}
+.target{background:var(--target);color:#241335;padding:16px;text-align:center;border-bottom:4px solid var(--ink)}
+.word{font-family:var(--ar);font-size:clamp(2.4rem,11vw,3.6rem);font-weight:700;line-height:1.3}
+.en{font-weight:600;min-height:1.4em}
+.ban{padding:14px 16px 18px}.ban .label{color:var(--ban);margin-bottom:10px}
+.chip{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--ban-bg);border:3px solid var(--ban);color:var(--ban);border-radius:22px;padding:6px 16px;margin-bottom:10px}
+.chip .a{font-family:var(--ar);font-size:1.5rem;font-weight:700}
+.chip .h{font-size:.85rem;font-weight:600}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button.ok{background:var(--ok-bg);color:var(--ok)}
+.ar{font-family:var(--ar);font-weight:700}
+.q{padding:18px 16px}
+.q .sent{font-family:var(--ar);font-size:1.7rem;font-weight:700;line-height:1.7;text-align:right;direction:rtl;margin:6px 0 12px}
+.q .gap{display:inline-block;min-width:3.2em;border-bottom:4px solid var(--cta);text-align:center;color:var(--cta)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{font-family:var(--ar);font-size:1.3rem;font-weight:700;min-height:56px}
+.opts button.right{background:var(--ok-bg);color:var(--ok)}
+.opts button.wrong{background:var(--ban-bg);color:var(--ban)}
+.fb{margin-top:12px;padding:10px 12px;border:3px solid var(--ink);border-radius:12px;font-size:.95rem;min-height:3em;background:var(--target);color:#241335}
+.slot{min-height:64px;border:3px dashed var(--ink);border-radius:12px;padding:8px;margin:8px 0;display:flex;flex-wrap:wrap;gap:8px;direction:rtl;align-items:center}
+.bank{display:flex;flex-wrap:wrap;gap:8px;direction:rtl;justify-content:center;margin:10px 0}
+.tile{font-family:var(--ar);font-size:1.35rem;font-weight:700;min-height:48px;padding:6px 14px;border-radius:14px 14px 14px 4px;background:var(--target);color:#241335}
+.tile.used{opacity:.25;pointer-events:none}
+.done{text-align:center;padding:28px 16px}.done .big{font-family:var(--comic);font-size:3.2rem}
+details{background:var(--panel);border:3px solid var(--ink);border-radius:12px;padding:12px 16px;box-shadow:4px 4px 0 var(--ink)}
+summary{cursor:pointer;font-family:var(--comic);font-size:1.25rem;letter-spacing:.05em}
+details ol{padding-inline-start:20px;margin:10px 0 0}
+.tools{display:flex;gap:10px;flex-wrap:wrap}.tools button{flex:1 1 130px;min-height:44px;font-weight:500;font-size:.9rem}
+[hidden]{display:none!important}
+</style></head><body>
+<main>
+<header><h1>Farah's Arabic Challenge</h1><p class="sub">Words, grammar and sentences. Earn points and beat your score.</p></header>
+<div class="stats" aria-live="polite"><span class="pill" id="timer">60 s</span><span class="pill">Points <b id="score">0</b></span><span class="pill"><b id="pos">1</b> / <b id="total">0</b></span></div>
+<div class="modes" role="group" aria-label="Game mode">
+<button type="button" data-m="words" aria-pressed="true">1. Words</button>
+<button type="button" data-m="grammar" aria-pressed="false">2. Grammar</button>
+<button type="button" data-m="build" aria-pressed="false">3. Sentences</button></div>
+
+<section class="panel" id="stage" aria-live="polite"></section>
+<div id="wordBtns" class="row"><button id="skip" type="button"><span class="ar">تخطي</span> · Skip</button><button class="ok" id="got" type="button"><span class="ar">خمنت!</span> · Guessed</button></div>
+<div class="tools"><button id="hintBtn" type="button" aria-pressed="false">Show English</button><button id="timerBtn" type="button">Start 60 s</button><button id="shuffleBtn" type="button">Play again</button></div>
+<details><summary>How to play</summary><ol>
+<li><b>Words:</b> describe the yellow word in Arabic without saying the pink words. Your teacher guesses. 1 point for each right guess.</li>
+<li><b>Grammar:</b> choose the right word for the gap. 1 point for each right answer. The yellow box explains the rule.</li>
+<li><b>Sentences:</b> tap the words in order to build the sentence. 2 points for each right sentence.</li>
+<li>Use the 60 second timer to beat your last score.</li></ol></details>
+</main>
+<script>
+var WORDS=[
+[["حفلة","party"],[["عيد ميلاد","birthday"],["أصحاب","friends"],["كيك","cake"]]],
+[["هدية","gift"],[["أعطي","I give"],["عيد ميلاد","birthday"],["لفة","wrapping"]]],
+[["واجب","homework"],[["مدرسة","school"],["أكتب","I write"],["معلمة","teacher"]]],
+[["اختبار","test"],[["مدرسة","school"],["أذاكر","I study"],["درجة","grade"]]],
+[["شنطة","bag"],[["أحمل","I carry"],["مدرسة","school"],["سفر","travel"]]],
+[["سوق","market"],[["أشتري","I buy"],["ملابس","clothes"],["ناس","people"]]],
+[["تلفون","phone"],[["أكلم","I call"],["شاشة","screen"],["رسالة","message"]]],
+[["صاحبتي","my friend"],[["مدرسة","school"],["ألعب","I play"],["بنت","girl"]]],
+[["دعوة","invitation"],[["حفلة","party"],["أصحاب","friends"],["رسالة","message"]]],
+[["للأسف","unfortunately"],[["أعتذر","I apologize"],["ما أقدر","I can not"],["حزين","sad"]]],
+[["أكيد","sure"],[["نعم","yes"],["طبعاً","of course"],["أوافق","I agree"]]],
+[["بدري","early"],[["صباح","morning"],["أصحى","I wake up"],["متأخر","late"]]],
+[["أرخص","cheaper"],[["سعر","price"],["غالي","expensive"],["أقل","less"]]],
+[["أسرع","faster"],[["سيارة","car"],["بطيء","slow"],["أركض","I run"]]],
+[["مطبخ","kitchen"],[["أكل","food"],["أمي","my mom"],["أطبخ","I cook"]]],
+[["غرفة","room"],[["سرير","bed"],["بيت","house"],["أنام","I sleep"]]],
+[["مدرسة","school"],[["طالبة","student"],["معلمة","teacher"],["كتاب","book"]]],
+[["إجازة","vacation"],[["سفر","travel"],["مدرسة","school"],["بحر","sea"]]],
+[["مطعم","restaurant"],[["أكل","food"],["قائمة","menu"],["أطلب","I order"]]],
+[["رسالة","message"],[["جوال","phone"],["أكتب","I write"],["ترسل","you send"]]],
+[["حلم","dream"],[["أنام","I sleep"],["أتمنى","I wish"],["مستقبل","future"]]],
+[["مبروك","congratulations"],[["حفلة","party"],["نجاح","success"],["أفرح","I am happy"]]],
+[["لازم","must"],[["أبي","I want"],["واجب","duty"],["ضروري","necessary"]]],
+[["ممكن","may I"],[["لو سمحت","please"],["أطلب","I ask"],["تساعدني","help me"]]]];
+var GR=[
+["أمس ___ السوق مع ماما.",["رحت","بروح","أروح","ما راح"],0,"Yesterday = the past. Add ت: رحت."],
+["بكرا ___ بيت ريم إذا ماما وافقت.",["رحت","بروح","كنت","راح"],1,"Tomorrow = the future. Add ب: بروح."],
+["___ أذاكر الليلة لأن عندي اختبار.",["أحسن","لازم","أقدر","ما راح"],1,"لازم + verb = must."],
+["أنا تعبانة ___ ما أقدر أطلع.",["إذا","لأن","من","مع"],1,"لأن = because: it gives the reason."],
+["هذا الكتاب ___ ذاك.",["أحسن من","لأن","إذا","لازم"],0,"أحسن من = better than."],
+["للأسف ___ أجي، عندي درس.",["بروح","ما أقدر","رحت","أحسن"],1,"ما أقدر = I can not."],
+["___ خلصت الواجب، بجي معكم.",["لأن","إذا","أحسن","أمس"],1,"إذا + past verb, then the result with ب."],
+["___ أروح المدرسة بكرا لأني مريضة.",["ما راح","رحت","لازم","أقدر"],0,"ما راح + present = will not."],
+["قلت لصاحبي: ___ معنا!",["تعالي","تعال","تجين","جيت"],1,"Command to a boy: no ي. To a girl: تعالي."],
+["لا ___ يا فرح!",["تتأخر","تتأخرين","أتأخر","تأخرت"],1,"With لا to a girl: keep ن."],
+["القهوة ___ من الشاي.",["أحلى","حلو","الحلا","حلوة"],0,"أحلى من = nicer than."],
+["أنا ___ أجي بعد المدرسة.",["أقدر","لازم","رحت","راح"],0,"أقدر + verb = I can."],
+["أمس أنا ___ ريم في التلفون.",["كلمت","بكلم","أكلم","لازم"],0,"Past: add ت: كلمت."],
+["الشنطة هذي أرخص ___ الثانية.",["لأن","من","إذا","مع"],1,"Comparing = the word + من."],
+["إذا ما عندي واجب، ___ مع صاحباتي.",["ألعب","لعبت","لازم","أمس"],0,"إذا + present is fine for habits: ألعب."],
+["بكرا ___ السوق مع ماما.",["بروح","رحت","ما رحت","كنت"],0,"Tomorrow = add ب: بروح."],
+["أنا أحب الشتا أكثر ___ الصيف.",["من","لأن","إذا","مع"],0,"أكثر من = more than."],
+["لازم أنام بدري ___ بكرا عندي مدرسة.",["لأن","إذا","من","أحسن"],0,"لأن gives the reason."],
+["___ له مبروك!",["قول","قولي","تقول","قال"],0,"Command to a boy: no ي. To a girl: قولي."],
+["أنا ما ___ أروح الحفلة بكرا.",["راح","رحت","أحسن","لازم"],0,"ما راح = will not."]];
+var SB=[
+["أمس رحت السوق مع صاحبتي.","Yesterday I went to the market with my friend."],
+["بكرا بروح الحفلة إذا ماما وافقت.","Tomorrow I will go to the party if mom agrees."],
+["لازم أذاكر لأن عندي اختبار.","I must study because I have a test."],
+["هذا الكتاب أحسن من ذاك.","This book is better than that one."],
+["للأسف ما أقدر أجي اليوم.","Unfortunately I can not come today."],
+["ما راح أروح المدرسة بكرا.","I will not go to school tomorrow."],
+["تعالي معنا وجيبي صاحباتك.","Come with us and bring your friends."],
+["أحب القهوة أكثر من الشاي لأنها أحلى.","I love coffee more than tea because it is nicer."],
+["أمس كلمت ريم في التلفون وساعدتها.","Yesterday I called Reem on the phone and helped her."],
+["إذا خلصت الواجب بدري، ألعب مع أخوي.","If I finish homework early, I play with my brother."],
+["شكراً على الدعوة، مرة ثانية إن شاء الله.","Thanks for the invitation, another time God willing."],
+["أقدر أجي بعد المدرسة بس ما أقدر أتأخر.","I can come after school but I can not be late."]];
+var mode='words',deck=[],i=0,score=0,showEn=false,secs=60,tm=null,locked=false,built=[];
+function $(id){return document.getElementById(id)}
+function sh(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function setScore(){$('score').textContent=score;$('pos').textContent=Math.min(i+1,deck.length);$('total').textContent=deck.length}
+function start(){
+ stopTimer();score=0;i=0;locked=false;built=[];
+ deck=sh((mode==='words'?WORDS:mode==='grammar'?GR:SB).slice());
+ $('wordBtns').hidden=(mode!=='words');setScore();render();
+}
+function finished(){var tot=mode==='build'?deck.length*2:deck.length;$('stage').innerHTML='<div class="done"><div class="big">'+score+' / '+tot+'</div><p class="sub">Great work Farah! Tap Play again to beat your score.</p></div>'}
+function render(){
+ if(i>=deck.length){finished();setScore();return}
+ var d=deck[i],s=$('stage'),h='';
+ if(mode==='words'){
+  h='<div class="target"><span class="label">Say this word</span><div class="word" lang="ar" dir="rtl">'+esc(d[0][0])+'</div><div class="en">'+(showEn?esc(d[0][1]):'')+'</div></div><div class="ban"><span class="label">Do not say</span>';
+  d[1].forEach(function(b){h+='<div class="chip"><span class="a" lang="ar" dir="rtl">'+esc(b[0])+'</span><span class="h">'+(showEn?esc(b[1]):'')+'</span></div>'});
+  h+='</div>';
+ }else if(mode==='grammar'){
+  var opts=sh(d[1].map(function(t,ix){return [t,ix]}));
+  h='<div class="q"><span class="label">Fill the gap</span><div class="sent" lang="ar" dir="rtl">'+esc(d[0]).replace('___','<span class="gap">&nbsp;&nbsp;&nbsp;</span>')+'</div><div class="opts">';
+  opts.forEach(function(o){h+='<button type="button" data-i="'+o[1]+'">'+esc(o[0])+'</button>'});
+  h+='</div><div class="fb" id="fb">Choose the answer.</div></div>';
+ }else{
+  var words=d[0].split(' '),tiles=sh(words.map(function(w,ix){return [w,ix]}));
+  h='<div class="q"><span class="label">Build the sentence</span><div class="en" style="margin:6px 0">'+esc(d[1])+'</div><div class="slot" id="slot" lang="ar"></div><div class="bank" id="bank" lang="ar">';
+  tiles.forEach(function(t){h+='<button type="button" class="tile" data-w="'+esc(t[0])+'" data-k="'+t[1]+'">'+esc(t[0])+'</button>'});
+  h+='</div><div class="row"><button type="button" id="undo">Undo</button><button type="button" id="check" class="ok">Check</button></div><div class="fb" id="fb">Tap the words in the right order.</div></div>';
+ }
+ s.innerHTML=h;setScore();wire();
+}
+function wire(){
+ if(mode==='grammar'){Array.prototype.forEach.call(document.querySelectorAll('.opts button'),function(b){b.onclick=function(){
+  if(locked)return;locked=true;var d=deck[i],ok=(+b.getAttribute('data-i')===d[2]);
+  if(ok){score++;b.classList.add('right')}else{b.classList.add('wrong');Array.prototype.forEach.call(document.querySelectorAll('.opts button'),function(x){if(+x.getAttribute('data-i')===d[2])x.classList.add('right')})}
+  $('fb').textContent=(ok?'Correct! ':'Not this time. ')+d[3];setScore();setTimeout(function(){locked=false;i++;render()},ok?1500:2600)}})}
+ if(mode==='build'){
+  var tiles=document.querySelectorAll('.tile');built=[];
+  Array.prototype.forEach.call(tiles,function(t){t.onclick=function(){built.push(t);t.classList.add('used');paint()}});
+  $('undo').onclick=function(){var t=built.pop();if(t)t.classList.remove('used');paint()};
+  $('check').onclick=function(){var d=deck[i],got=built.map(function(t){return t.getAttribute('data-w')}).join(' ');
+   if(got===d[0]){score+=2;$('fb').textContent='Perfect! +2 points';setScore();setTimeout(function(){i++;render()},1300)}
+   else{$('fb').textContent='Not yet. Undo and try again. Hint: the first word is '+d[0].split(' ')[0]}}
+ }
+}
+function paint(){var sl=$('slot');sl.innerHTML='';built.forEach(function(t){var s=document.createElement('span');s.className='tile';s.textContent=t.getAttribute('data-w');sl.appendChild(s)})}
+function stopTimer(){clearInterval(tm);tm=null;secs=60;$('timer').textContent='60 s';$('timer').classList.remove('low');$('timerBtn').textContent='Start 60 s'}
+$('timerBtn').onclick=function(){if(tm){stopTimer();return}secs=60;this.textContent='Stop timer';tm=setInterval(function(){secs--;$('timer').textContent=secs+' s';$('timer').classList.toggle('low',secs<=10);if(secs<=0){clearInterval(tm);tm=null;$('timer').textContent='Time!';$('timerBtn').textContent='Start 60 s'}},1000)};
+$('got').onclick=function(){if(i<deck.length){score++;i++;render()}};
+$('skip').onclick=function(){if(i<deck.length){i++;render()}};
+$('hintBtn').onclick=function(){showEn=!showEn;this.setAttribute('aria-pressed',showEn);this.textContent=showEn?'Hide English':'Show English';if(mode==='words')render()};
+$('shuffleBtn').onclick=start;
+Array.prototype.forEach.call(document.querySelectorAll('.modes button'),function(b){b.onclick=function(){mode=b.getAttribute('data-m');Array.prototype.forEach.call(document.querySelectorAll('.modes button'),function(x){x.setAttribute('aria-pressed',x===b)});start()}});
+start();
+</script></body></html>
