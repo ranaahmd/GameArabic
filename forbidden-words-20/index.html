@@ -1,0 +1,223 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forbidden words: Arabic speaking game (20+)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{
+--bg:#E9F4F2; --panel:#FFFFFF; --ink:#12302E; --muted:#4F6B68; --dots:#CDE6E1;
+--target:#FFB4A2; --target-ink:#12302E; --ban:#C2185B; --ban-bg:#FCE4EC; --ok:#11926B; --ok-bg:#CFF5E6; --cta:#0F766E; --cta-ink:#FFFFFF;
+--font-ar:'IBM Plex Sans Arabic','Noto Naskh Arabic',Tahoma,sans-serif;
+--font-comic:'Arial Black','Impact',system-ui,sans-serif;
+--font-body:'Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+--bg:#0E1F1E; --panel:#17302E; --ink:#E8F6F3; --muted:#9CC1BC; --dots:#1E3B39;
+--target:#FFB4A2; --target-ink:#12302E; --ban:#FF7AA8; --ban-bg:#3A1A2B; --ok:#4BE0B0; --ok-bg:#12403A; --cta:#2DD4BF; --cta-ink:#062B28; color-scheme:dark}}
+:root[data-theme="dark"]{
+--bg:#0E1F1E; --panel:#17302E; --ink:#E8F6F3; --muted:#9CC1BC; --dots:#1E3B39;
+--target:#FFB4A2; --target-ink:#12302E; --ban:#FF7AA8; --ban-bg:#3A1A2B; --ok:#4BE0B0; --ok-bg:#12403A; --cta:#2DD4BF; --cta-ink:#062B28; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);background-image:radial-gradient(var(--dots) 1.6px,transparent 1.8px);background-size:18px 18px;color:var(--ink);font-family:var(--font-body);
+padding-block:18px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:46px;height:46px;flex:none}
+h1{font-family:var(--font-comic);font-weight:400;font-size:2rem;margin:0;letter-spacing:.03em;line-height:1;text-wrap:balance}
+.sub{color:var(--muted);font-size:.9rem;margin:3px 0 0}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:var(--panel);border:2.5px solid var(--ink);border-radius:999px;padding:4px 12px;font-size:.9rem;font-variant-numeric:tabular-nums;font-weight:600;box-shadow:3px 3px 0 var(--ink)}
+.pill b{font-family:var(--font-comic);font-weight:400;font-size:1.15rem;letter-spacing:.03em}
+.timer.low{background:var(--ban);color:#fff;border-color:var(--ink)}
+.cats{display:flex;gap:8px;flex-wrap:wrap}
+.cats button{flex:1 1 90px;min-height:42px;font-size:.9rem;padding:8px 10px}
+.cats button[aria-pressed="true"]{background:var(--cta);color:var(--cta-ink)}
+.panel{background:var(--panel);border:4px solid var(--ink);border-radius:10px;box-shadow:6px 6px 0 var(--ink);overflow:hidden}
+.target{background:var(--target);color:var(--target-ink);padding:18px 16px 16px;text-align:center;border-bottom:4px solid var(--ink)}
+.label{font-family:var(--font-comic);font-size:1.05rem;letter-spacing:.08em;display:block}
+.word{font-family:var(--font-ar);font-size:clamp(2.6rem,12vw,3.9rem);font-weight:700;line-height:1.3;margin:2px 0 0}
+.en{font-size:1rem;font-weight:600;min-height:1.4em}
+.ban{padding:14px 16px 18px}
+.ban .label{color:var(--ban);margin-bottom:10px}
+.chips{display:flex;flex-direction:column;gap:10px}
+.chip{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--ban-bg);border:3px solid var(--ban);color:var(--ban);border-radius:22px;padding:6px 16px;position:relative}
+.chip .ar{font-family:var(--font-ar);font-size:1.6rem;font-weight:700;line-height:1.4}
+.chip .x{font-family:var(--font-comic);font-size:1.4rem;line-height:1}
+.chip .hint{font-size:.85rem;font-weight:600;min-height:1em}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{font:inherit;cursor:pointer;border-radius:12px;border:3px solid var(--ink);background:var(--panel);color:var(--ink);padding:12px;font-weight:600;min-height:54px;box-shadow:4px 4px 0 var(--ink)}
+button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+button:focus-visible{outline:3px solid var(--cta);outline-offset:3px}
+button.ok{background:var(--ok-bg);color:var(--ok)}
+button .ar{font-family:var(--font-ar);font-weight:700;font-size:1.15rem}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.tools button{flex:1 1 140px;min-height:44px;font-size:.9rem;font-weight:500}
+.tools button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+details{background:var(--panel);border:3px solid var(--ink);border-radius:12px;padding:12px 16px;box-shadow:4px 4px 0 var(--ink)}
+summary{cursor:pointer;font-family:var(--font-comic);font-size:1.25rem;letter-spacing:.05em}
+details ol{margin:10px 0 0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px}
+.bubbles{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.bubbles span{background:var(--target);color:var(--target-ink);border:2.5px solid var(--ink);border-radius:18px 18px 18px 4px;padding:4px 14px;font-family:var(--font-ar);font-weight:700;font-size:1.05rem}
+.done{text-align:center;padding:30px 18px}
+.done .big{font-family:var(--font-comic);font-size:3.4rem;letter-spacing:.04em}
+@media (prefers-reduced-motion:no-preference){.panel{transition:transform .12s}.panel.flip{transform:rotate(-.6deg) scale(.99)}}
+</style>
+</head><body>
+<main>
+<header>
+<div class="brand">
+<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 10 H56 V42 H30 L18 54 V42 H8 Z" fill="var(--target)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/><path d="M18 22 H46 M18 31 H38" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/></svg>
+<div>
+<h1>Forbidden words</h1>
+<p class="sub">Describe the word in Arabic. Do not say the pink words.</p>
+</div>
+</div>
+<div class="stats" aria-live="polite">
+<span class="pill timer" id="timer">60 s</span>
+<span class="pill">Score <b id="score">0</b></span>
+<span class="pill"><b id="pos">1</b> / <b id="total">0</b></span>
+</div>
+</header>
+<div class="cats" role="group" aria-label="Card set">
+<button type="button" data-set="all" aria-pressed="true">All</button>
+<button type="button" data-set="work" aria-pressed="false">Work and study</button>
+<button type="button" data-set="daily" aria-pressed="false">Daily life</button>
+<button type="button" data-set="social" aria-pressed="false">Phone and friends</button>
+<button type="button" data-set="travel" aria-pressed="false">Travel and city</button>
+<button type="button" data-set="mind" aria-pressed="false">Feelings and ideas</button>
+</div>
+<section class="panel" id="card" aria-live="polite"></section>
+<div class="row">
+<button id="skip" type="button"><span class="ar">تخطي</span> · Skip</button>
+<button class="ok" id="got" type="button"><span class="ar">خمنت!</span> · Guessed</button>
+</div>
+<div class="tools">
+<button id="hintBtn" type="button" aria-pressed="false">Show English</button>
+<button id="timerBtn" type="button">Start 60 s</button>
+<button id="shuffleBtn" type="button">Shuffle again</button>
+</div>
+<details>
+<summary>How to play</summary>
+<ol>
+<li>Open this page on your own screen. Your teacher cannot see the card.</li>
+<li>The colored word is the target. Describe it in Arabic so your teacher can guess it.</li>
+<li>Do not say the three pink words, and do not say the target word or a form of it.</li>
+<li>No English and no acting. Use examples, opposites, situations and stories.</li>
+<li>Your teacher only guesses and asks questions. You do the talking.</li>
+<li>Stuck? Say: “It is like … but …”, or give an example of when you use it.</li>
+</ol>
+<div class="bubbles" dir="rtl" lang="ar">
+<span>هذا شي …</span><span>تلقاه في …</span><span>نستخدمه عشان …</span><span>هو مثل … بس …</span><span>تسوينه لما …</span><span>عكسه …</span>
+</div>
+<p class="sub" style="margin-top:10px">Starters: “This is something…”, “You find it in…”, “We use it to…”, “It is like… but…”, “You do it when…”, “The opposite is…”.</p>
+</details>
+</main>
+<script>
+// [target [ar,en], [[ban ar,en] x3], set]
+var CARDS=[
+[["جامعة","university"],[["دراسة","study"],["طالبة","student"],["محاضرة","lecture"]],"work"],
+[["محاضرة","lecture"],[["جامعة","university"],["دكتور","professor"],["أسمع","I listen"]],"work"],
+[["امتحان","exam"],[["أدرس","I study"],["نتيجة","result"],["ورقة","paper"]],"work"],
+[["وظيفة","job"],[["شغل","work"],["راتب","salary"],["مدير","manager"]],"work"],
+[["راتب","salary"],[["فلوس","money"],["شهر","month"],["شغل","work"]],"work"],
+[["مقابلة","interview"],[["وظيفة","job"],["أسئلة","questions"],["سيرة ذاتية","CV"]],"work"],
+[["اجتماع","meeting"],[["شغل","work"],["مدير","manager"],["قاعة","hall"]],"work"],
+[["مدير","manager"],[["شغل","work"],["موظفة","employee"],["أكبر","senior"]],"work"],
+[["زميلة","colleague"],[["شغل","work"],["صاحبة","friend"],["معي","with me"]],"work"],
+[["إجازة","vacation"],[["سفر","travel"],["راحة","rest"],["شغل","work"]],"work"],
+[["استقالة","resignation"],[["أترك","I leave"],["وظيفة","job"],["شغل","work"]],"work"],
+[["ترقية","promotion"],[["وظيفة","job"],["أكثر","more"],["راتب","salary"]],"work"],
+[["مشروع","project"],[["أشتغل","I work"],["فكرة","idea"],["فريق","team"]],"work"],
+[["قهوة","coffee"],[["أشرب","I drink"],["كوب","cup"],["صباح","morning"]],"daily"],
+[["فطور","breakfast"],[["صباح","morning"],["أكل","food"],["أول","first"]],"daily"],
+[["عشاء","dinner"],[["ليل","night"],["أكل","food"],["آخر","last"]],"daily"],
+[["مطبخ","kitchen"],[["أطبخ","I cook"],["أكل","food"],["بيت","house"]],"daily"],
+[["تسوق","shopping"],[["سوق","market"],["أشتري","I buy"],["فلوس","money"]],"daily"],
+[["ميزانية","budget"],[["فلوس","money"],["أصرف","I spend"],["شهر","month"]],"daily"],
+[["زحمة","traffic"],[["سيارات","cars"],["شارع","street"],["تأخير","delay"]],"daily"],
+[["منبه","alarm"],[["أصحى","I wake up"],["ساعة","clock"],["صبح","morning"]],"daily"],
+[["رياضة","sport"],[["جيم","gym"],["أمشي","I walk"],["صحة","health"]],"daily"],
+[["وصفة","recipe"],[["أطبخ","I cook"],["أكل","food"],["مكونات","ingredients"]],"daily"],
+[["غسالة","washing machine"],[["ملابس","clothes"],["أغسل","I wash"],["ماي","water"]],"daily"],
+[["توصيل","delivery"],[["أكل","food"],["تطبيق","app"],["سواق","driver"]],"daily"],
+[["مطعم","restaurant"],[["أكل","food"],["قائمة","menu"],["أتعشى","I have dinner"]],"daily"],
+[["رسالة","message"],[["جوال","phone"],["أكتب","I write"],["واتساب","WhatsApp"]],"social"],
+[["مكالمة","call"],[["جوال","phone"],["أتكلم","I talk"],["صوت","voice"]],"social"],
+[["تطبيق","app"],[["جوال","phone"],["أحمّل","I download"],["برنامج","program"]],"social"],
+[["متابعين","followers"],[["حساب","account"],["تطبيق","app"],["أشخاص","people"]],"social"],
+[["سيلفي","selfie"],[["صورة","photo"],["نفسي","myself"],["جوال","phone"]],"social"],
+[["شاحن","charger"],[["جوال","phone"],["كهرباء","electricity"],["بطارية","battery"]],"social"],
+[["واي فاي","Wi-Fi"],[["إنترنت","internet"],["شبكة","network"],["بيت","house"]],"social"],
+[["مفاجأة","surprise"],[["هدية","gift"],["ما أتوقع","I do not expect"],["أحد","someone"]],"social"],
+[["موعد","appointment"],[["ساعة","hour"],["أقابل","I meet"],["وقت","time"]],"social"],
+[["دعوة","invitation"],[["أدعو","I invite"],["حفلة","party"],["أجي","I come"]],"social"],
+[["حفلة","party"],[["أصحاب","friends"],["دعوة","invitation"],["عيد ميلاد","birthday"]],"social"],
+[["صاحبة","friend (f)"],[["صديقة","friend"],["أحب","I love"],["أطلع","I go out"]],"social"],
+[["إشعار","notification"],[["جوال","phone"],["تطبيق","app"],["صوت","sound"]],"social"],
+[["مطار","airport"],[["طيارة","plane"],["سفر","travel"],["جواز","passport"]],"travel"],
+[["جواز","passport"],[["سفر","travel"],["مطار","airport"],["اسم","name"]],"travel"],
+[["حجز","booking"],[["فندق","hotel"],["تذكرة","ticket"],["مقدماً","in advance"]],"travel"],
+[["فندق","hotel"],[["غرفة","room"],["أنام","I sleep"],["سفر","travel"]],"travel"],
+[["شنطة","suitcase"],[["سفر","travel"],["ملابس","clothes"],["أحمل","I carry"]],"travel"],
+[["تذكرة","ticket"],[["طيارة","plane"],["سفر","travel"],["ورقة","paper"]],"travel"],
+[["خريطة","map"],[["وين","where"],["طريق","road"],["جوال","phone"]],"travel"],
+[["قطار","train"],[["سكة","tracks"],["محطة","station"],["سريع","fast"]],"travel"],
+[["تاكسي","taxi"],[["سيارة","car"],["سواق","driver"],["أجرة","fare"]],"travel"],
+[["شاطئ","beach"],[["بحر","sea"],["رمل","sand"],["أسبح","I swim"]],"travel"],
+[["مول","mall"],[["سوق","market"],["محلات","shops"],["فلوس","money"]],"travel"],
+[["صيدلية","pharmacy"],[["دواء","medicine"],["دكتور","doctor"],["أشتري","I buy"]],"travel"],
+[["مستشفى","hospital"],[["دكتور","doctor"],["مريض","patient"],["طوارئ","emergency"]],"travel"],
+[["توتر","stress"],[["خوف","fear"],["امتحان","exam"],["قلق","worry"]],"mind"],
+[["ملل","boredom"],[["ما فيه شي","nothing to do"],["زهق","fed up"],["وقت","time"]],"mind"],
+[["حماس","excitement"],[["فرحانة","happy"],["أنتظر","I wait"],["متحمسة","excited"]],"mind"],
+[["ندم","regret"],[["غلطة","mistake"],["آسفة","sorry"],["قبل","before"]],"mind"],
+[["أمل","hope"],[["أتمنى","I hope"],["مستقبل","future"],["يا ليت","I wish"]],"mind"],
+[["حلم","dream"],[["أنام","I sleep"],["أتمنى","I wish"],["مستقبل","future"]],"mind"],
+[["ذكرى","memory"],[["قديم","old"],["أتذكر","I remember"],["صور","photos"]],"mind"],
+[["سر","secret"],[["ما أقول","I do not tell"],["أحد","someone"],["أخبي","I hide"]],"mind"],
+[["ثقة","trust"],[["أصدق","I believe"],["نفسي","myself"],["أحد","someone"]],"mind"],
+[["صبر","patience"],[["أنتظر","I wait"],["هدوء","calm"],["وقت","time"]],"mind"],
+[["عادة","habit"],[["كل يوم","every day"],["أسوي","I do"],["قديمة","old"]],"mind"],
+[["رأي","opinion"],[["أفكر","I think"],["أقول","I say"],["وش رايك","what do you think"]],"mind"],
+[["مزاج","mood"],[["حالة","state"],["حلو","nice"],["اليوم","today"]],"mind"]
+];
+var deck=[],i=0,score=0,showEn=false,secs=60,tm=null,set='all';
+function $(id){return document.getElementById(id)}
+function shuffle(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function render(){
+var c=$('card');
+if(i>=deck.length){
+c.innerHTML='<div class="done"><div class="big">'+score+' / '+deck.length+'</div><p class="sub">Great talking! Shuffle to play again.</p></div>';
+$('pos').textContent=deck.length;return;
+}
+var d=deck[i];
+var h='<div class="target"><span class="label">Say this word · الكلمة</span><div class="word" lang="ar" dir="rtl">'+esc(d[0][0])+'</div><div class="en">'+(showEn?esc(d[0][1]):'')+'</div></div>';
+h+='<div class="ban"><span class="label">Do not say · ممنوع</span><div class="chips">';
+d[1].forEach(function(b){h+='<div class="chip"><span class="ar" lang="ar" dir="rtl">'+esc(b[0])+'</span><span class="hint">'+(showEn?esc(b[1]):'')+'</span><span class="x" aria-hidden="true">X</span></div>'});
+h+='</div></div>';
+c.innerHTML=h;
+$('pos').textContent=i+1;$('score').textContent=score;
+c.classList.add('flip');setTimeout(function(){c.classList.remove('flip')},130);
+}
+function next(){i++;render()}
+function start(){
+var pool=CARDS.filter(function(c){return set==='all'||c[2]===set});
+deck=shuffle(pool.slice());i=0;score=0;$('total').textContent=deck.length;$('score').textContent=0;stopTimer();render();
+}
+function stopTimer(){clearInterval(tm);tm=null;secs=60;$('timer').textContent='60 s';$('timer').classList.remove('low');$('timerBtn').textContent='Start 60 s'}
+function toggleTimer(){
+if(tm){stopTimer();return}
+secs=60;$('timerBtn').textContent='Stop timer';
+tm=setInterval(function(){secs--;$('timer').textContent=secs+' s';$('timer').classList.toggle('low',secs<=10);if(secs<=0){clearInterval(tm);tm=null;$('timer').textContent='Time!';$('timerBtn').textContent='Start 60 s'}},1000);
+}
+$('got').onclick=function(){if(i<deck.length){score++;next()}};
+$('skip').onclick=function(){if(i<deck.length)next()};
+$('hintBtn').onclick=function(){showEn=!showEn;this.setAttribute('aria-pressed',showEn);this.textContent=showEn?'Hide English':'Show English';render()};
+$('timerBtn').onclick=toggleTimer;
+$('shuffleBtn').onclick=start;
+Array.prototype.forEach.call(document.querySelectorAll('.cats button'),function(b){
+b.onclick=function(){set=b.getAttribute('data-set');Array.prototype.forEach.call(document.querySelectorAll('.cats button'),function(x){x.setAttribute('aria-pressed',x===b)});start()};
+});
+start();
+</script>
+</body></html>
